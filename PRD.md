@@ -16,6 +16,13 @@ Membangun aplikasi manajemen tugas praktikum berbasis React untuk mencatat tugas
 - Menampilkan badge warna prioritas (`Tinggi` merah, `Sedang` kuning, `Rendah` hijau).
 - Menampilkan pesan informatif jika daftar tugas pada filter tersebut kosong.
 
+### Iterasi 3: `src/components/SearchBar.jsx` (Fitur Pencarian Tugas via Pull Request)
+- Menerima props: `keyword` (string), `onKeywordChange(nilai)`, `resultCount`, dan `totalCount` (angka).
+- Input teks pencarian berdasarkan `title`; tidak membedakan huruf besar/kecil dan spasi di awal/akhir diabaikan.
+- Daftar tugas tersaring langsung saat mengetik, dan tetap bisa digabung dengan filter `"Semua"`, `"Aktif"`, `"Selesai"`.
+- Saat kata kunci terisi, tampilkan jumlah hasil (`Ditemukan X dari Y tugas`) dan tombol `Reset` untuk mengosongkan pencarian.
+- State `keyword` disimpan di `src/App.jsx`, tidak ikut disimpan ke `localStorage`, dan tidak mengubah isi state `tasks`.
+
 ## 3. Kontrak Struktur Data (WAJIB DIPATUHI AI & PENGEMBANG)
 State array `tasks` di `src/App.jsx` menyimpan objek dengan kunci persis berikut:
 ```json
@@ -30,4 +37,5 @@ State array `tasks` di `src/App.jsx` menyimpan objek dengan kunci persis berikut
 ## 4. Kriteria Penerimaan (Acceptance Criteria)
 1. Pembaruan state array wajib immutable (`[...tasks, newTask]`, `.map()`, `.filter()`).
 2. Data `tasks` tersimpan otomatis di `localStorage` dengan kunci `"kanban-mandiri-tasks"`.
-3. Proyek lolos `npm run build` tanpa error maupun warning.
+3. Pencarian hanya menyaring tampilan; data `tasks` asli tetap utuh setelah pencarian di-reset.
+4. Proyek lolos `npm run build` tanpa error maupun warning.
