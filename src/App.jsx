@@ -1,7 +1,8 @@
-// src/App.jsx (Integrasi Lengkap TaskForm + TaskList)
+// src/App.jsx (Integrasi Lengkap TaskForm + SearchBar + TaskList)
 import { useState, useEffect } from 'react';
 import './App.css';
 import TaskForm from './components/TaskForm';
+import SearchBar from './components/SearchBar';
 import TaskList from './components/TaskList';
 
 function App() {
@@ -11,6 +12,8 @@ function App() {
       ? JSON.parse(saved)
       : [{ id: 1, title: 'Contoh Tugas Awal dari PRD', priority: 'Tinggi', completed: false }];
   });
+
+  const [keyword, setKeyword] = useState('');
 
   useEffect(() => {
     localStorage.setItem('kanban-mandiri-tasks', JSON.stringify(tasks));
@@ -28,6 +31,9 @@ function App() {
     setTasks(tasks.filter((t) => t.id !== id));
   };
 
+  const kataKunci = keyword.trim().toLowerCase();
+  const searchedTasks = tasks.filter((t) => t.title.toLowerCase().includes(kataKunci));
+
   return (
     <div className="wadah">
       <header className="header-app">
@@ -42,8 +48,14 @@ function App() {
 
       <section className="kartu">
         <h2>Daftar Tugas</h2>
+        <SearchBar
+          keyword={keyword}
+          onKeywordChange={setKeyword}
+          resultCount={searchedTasks.length}
+          totalCount={tasks.length}
+        />
         <TaskList
-          tasks={tasks}
+          tasks={searchedTasks}
           onToggleTask={handleToggleTask}
           onDeleteTask={handleDeleteTask}
         />

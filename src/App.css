@@ -25,3 +25,5 @@ body { margin: 0; font-family: Arial, sans-serif; background: #F3F4F6; color: #1
 .badge-Rendah { background: #DCFCE7; color: #166534; }
 .galat { color: #DC2626; font-size: 12px; margin: 6px 0 0; }
 .kosong { text-align: center; color: #6B7280; font-style: italic; padding: 16px 0; }
+.pencarian { margin-bottom: 14px; }
+.info-pencarian { color: #6B7280; font-size: 12px; margin: 6px 0 0; }
